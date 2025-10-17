@@ -2,7 +2,6 @@
 ini_set("display_errors", 1);
 error_reporting(E_ALL);
 
-
 class DB
 {
     private $host = "localhost";
@@ -21,6 +20,8 @@ class DB
         $koneksi = mysqli_connect($this->host, $this->user, $this->pass, $this->database);
         return $koneksi;
     }
+
+    // menampilkan seluruh data
     public function getData($sql)
     {
         $result = mysqli_query($this->conn, $sql);
@@ -31,10 +32,15 @@ class DB
             return $data;
         }
     }
+
+    // menampilkan satu data
     public function getValue($sql){
         $result=mysqli_query($this->conn,$sql);
         return $row=mysqli_fetch_assoc($result);
     }
+
+    // sun query sql
+    public function runQuery($sql){
+        $result=mysqli_query($this->conn,$sql);
+    }
 }
-
-

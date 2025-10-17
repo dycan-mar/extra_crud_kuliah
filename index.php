@@ -15,29 +15,34 @@ $db = new DB();
 <body>
     <div class="container">
         <!-- Navbar -->
-        <div class="row bg-primary text-white shadow">
-            <div class="col-md-5 m-3">
-                <nav>
-                    <div>
-                        <h3>Data Mahasiswa</h3>
-                    </div>
-                </nav>
+        <nav class="navbar navbar-expand-lg bg-primary">
+            <div class="container">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a href="?f=mahasiswa&m=select" class="nav-link text-white">Mahasiswa</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="?f=matkul&m=select" class="nav-link text-white">MataKuliah</a>
+                    </li>
+                </ul>
             </div>
-        </div>
+        </nav>
 
         <!-- Content -->
         <div class="row">
-            <?php
-            if (isset($_GET['f']) && isset($_GET['m'])) {
-                $f = $_GET['f'];
-                $m = $_GET['m'];
-                $file=$f."/".$m.".php";
-                
-                require_once $file;
-            } else {
-                require_once "mahasiswa/select.php";
-            }
-            ?>
+            <div>
+                <?php
+                if (isset($_GET['f']) && isset($_GET['m'])) {
+                    $f = $_GET['f'];
+                    $m = $_GET['m'];
+                    $file = $f . "/" . $m . ".php";
+
+                    require_once $file;
+                } else {
+                    require_once "mahasiswa/select.php";
+                }
+                ?>
+            </div>
         </div>
 
         <!-- Footer -->

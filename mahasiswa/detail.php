@@ -6,10 +6,10 @@ if(isset($_GET["id"])){
 }
 ?>
 
-<h1>detail mahasiswa</h1>
+<h3 class="mt-3">detail mahasiswa</h3>
 
 <div>
-    <table>
+    <table class="table">
         <tr>
             <td>NIM</td>
             <td>:</td>
@@ -25,5 +25,22 @@ if(isset($_GET["id"])){
             <td>:</td>
             <td><?= $data["alamat"] ?> </td>
         </tr>
+        <tr>
+            <td colspan="3" class="d-flex gap-2">
+                <a class="btn btn-sm btn-warning " href="?f=mahasiswa&m=update&id=<?= $data["id_mahasiswa"] ?>">Ubah</a>
+                <form action="" method="post">
+                    <input type="submit" class="btn btn-sm btn-danger" value="Hapus" name="hapus">
+                </form>
+            </td>
+        </tr>
     </table>
 </div>
+
+<?php 
+if(isset($_POST["hapus"])){
+    $sql="DELETE FROM mahasiswa WHERE id_mahasiswa =$id";
+    // echo $sql;
+    $db->runQuery($sql);
+    header("location:?f=mahasiswa&m=select");
+}
+?>

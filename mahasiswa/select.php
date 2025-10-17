@@ -2,7 +2,8 @@
 $data = $db->getData("SELECT * FROM mahasiswa");
 $no = 1;
 ?>
-<div>
+<a href="?f=mahasiswa&m=insert" class="btn btn-primary m-4">Tambah Data</a>
+<div class="">
     <table class="table table-striped mt-3">
         <tr>
             <th>No</th>
@@ -18,7 +19,7 @@ $no = 1;
                 <td><?= $d["nama"] ?></td>
                 <td><?= $d["alamat"] ?></td>
                 <td>
-                    <a href="?f=mahasiswa&&m=detail&&id=<?=$d["id_mahasiswa"]  ?>" class="btn btn-info">Details</a>
+                    <a href="?f=mahasiswa&m=detail&id=<?= $d["id_mahasiswa"]  ?>" class="btn btn-info">Details</a>
                 </td>
             </tr>
         <?php endforeach ?>
